@@ -44,3 +44,16 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Sensitive files - DO NOT COMMIT
+# Keystore files
+*.jks
+*.keystore
+key.properties
+
+# Firebase configuration (contains API keys)
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+
+# Client credentials
+CLIENT_CREDENTIALS.md
