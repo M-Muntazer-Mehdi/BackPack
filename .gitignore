@@ -62,4 +62,4 @@ FILES_TO_SEND_TO_CLIENT.md
 
 # Local properties (contains SDK paths)
 android/local.properties
-ios/Runner/GoogleService-Info.plist
+fios/Runner/GoogleService-Info.plist

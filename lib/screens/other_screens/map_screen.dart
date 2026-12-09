@@ -934,9 +934,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
                               onTap: () {
                                     Get.to(() => PickLocation(onSubmit: (loc, latlang) {
                                       Get.back();
-                                      logic.latLng = latlang;
-                                      logic.location = loc ?? '';
-                                      logic.update();
+                                      logic.updateLocation(loc ?? '', latlang);
                                     }));
                                   },
                                 ),

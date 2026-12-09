@@ -60,7 +60,7 @@ android {
                 signingConfig = signingConfigs.getByName("release")
             } else {
                 // Fallback to debug signing if key.properties doesn't exist
-                signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("debug")
             }
         }
     }

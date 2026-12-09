@@ -171,6 +171,8 @@ class StoreController extends GetxController {
       ),
     );
     getDataStream();
+    // Add marker for selected location
+    addSelectedLocationMarker();
   }
 
   Completer<GoogleMapController> mapController = Completer();
@@ -187,7 +189,13 @@ class StoreController extends GetxController {
   }
 
   getDataStream({String data = ""}) {
+    // Preserve selected location marker if it exists
+    Marker? selectedLocationMarker = markers[const MarkerId('selected_location')];
     markers.clear();
+    // Re-add selected location marker if it was present
+    if (selectedLocationMarker != null) {
+      markers[const MarkerId('selected_location')] = selectedLocationMarker;
+    }
     update();
     getBuddies();
     getJobs();
@@ -318,5 +326,20 @@ class StoreController extends GetxController {
         BuddyModal.show(userModel);
       },
     );
+  }
+
+  addSelectedLocationMarker() {
+    const MarkerId markerId = MarkerId('selected_location');
+    markers[markerId] = Marker(
+      markerId: markerId,
+      position: latLng,
+      icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
+      infoWindow: InfoWindow(
+        title: location.isEmpty ? 'Selected Location' : location,
+        snippet: 'Your search location',
+      ),
+      anchor: const Offset(0.5, 0.5),
+    );
+    update();
   }
 }
